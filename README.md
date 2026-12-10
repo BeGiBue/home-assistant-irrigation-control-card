@@ -27,6 +27,16 @@ The card uses German when Home Assistant is set to German and English otherwise.
 
 - The [Hunter Hydrawise](https://www.home-assistant.io/integrations/hydrawise/) integration is set up. It creates one device per zone. The card reads the entities from that device, so you do not need to enter entity IDs.
 
+### Installation
+
+1. Open the card in the Marketplace and install it:
+
+   [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-irrigation-control-card&category=plugin)
+
+   Without the button: go to Settings → Marketplace, select "Add from link" in the upper-right corner and enter `BeGiBue/home-assistant-irrigation-control-card`. Adding a repository by link needs a GitHub connection. Before Home Assistant 2026.11 the same button opens HACS.
+2. Reload the browser. The Marketplace adds the dashboard resource itself. If you manage resources in YAML, add the line shown in the install dialog.
+3. Edit the dashboard, select "Add card" and choose "Irrigation Control Card".
+
 ### Operation
 
 | Element | Action |
@@ -64,6 +74,16 @@ Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Son
 ### Voraussetzungen
 
 - Die Integration [Hunter Hydrawise](https://www.home-assistant.io/integrations/hydrawise/) ist eingerichtet. Sie legt pro Zone ein Gerät an. Die Karte liest die Entitäten aus diesem Gerät. Entity-IDs musst du deshalb nicht eintragen.
+
+### Installation
+
+1. Karte im Marketplace öffnen und installieren:
+
+   [![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-irrigation-control-card&category=plugin)
+
+   Ohne Button: Einstellungen → Marketplace, oben rechts „Add from link“ und `BeGiBue/home-assistant-irrigation-control-card` eintragen. Der Marketplace braucht dafür eine Verbindung zu GitHub. Vor Home Assistant 2026.11 führt derselbe Button zu HACS.
+2. Browser neu laden. Die Dashboard-Ressource trägt der Marketplace selbst ein. Wer Ressourcen in YAML pflegt, ergänzt die Zeile aus dem Installationsdialog.
+3. Dashboard bearbeiten, „Karte hinzufügen“ und „Irrigation Control Card“ wählen.
 
 ### Bedienung
 
