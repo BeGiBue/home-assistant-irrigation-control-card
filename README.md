@@ -33,7 +33,7 @@ The card uses German when Home Assistant is set to German and English otherwise.
 
    [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-irrigation-control-card&category=plugin)
 
-   Without the button: go to Settings → Marketplace, select "Add from link" in the upper-right corner and enter `BeGiBue/home-assistant-irrigation-control-card`. Adding a repository by link needs a GitHub connection. Before Home Assistant 2026.11 the same button opens HACS.
+   Without the button: go to Settings → Marketplace and search for "Irrigation Control Card". Before Home Assistant 2026.11 the same button opens HACS.
 2. Reload the browser. The Marketplace adds the dashboard resource itself. If you manage resources in YAML, add the line shown in the install dialog.
 3. Edit the dashboard, select "Add card" and choose "Irrigation Control Card".
 
@@ -81,7 +81,7 @@ Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Son
 
    [![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-irrigation-control-card&category=plugin)
 
-   Ohne Button: Einstellungen → Marketplace, oben rechts „Add from link“ und `BeGiBue/home-assistant-irrigation-control-card` eintragen. Der Marketplace braucht dafür eine Verbindung zu GitHub. Vor Home Assistant 2026.11 führt derselbe Button zu HACS.
+   Ohne Button: Einstellungen → Marketplace, nach „Irrigation Control Card“ suchen. Vor Home Assistant 2026.11 führt derselbe Button zu HACS.
 2. Browser neu laden. Die Dashboard-Ressource trägt der Marketplace selbst ein. Wer Ressourcen in YAML pflegt, ergänzt die Zeile aus dem Installationsdialog.
 3. Dashboard bearbeiten, „Karte hinzufügen“ und „Irrigation Control Card“ wählen.
 
