@@ -78,7 +78,7 @@ const IRR_I18N={
     "h_rain_entity": "Empty = automatic from the Hydrawise controller.",
     "u_min": "min",
     "u_h": "h",
-    "auto_off_q": "Turn off automatic mode?",
+    "auto_off_q": "Turn off automatic mode? Hydrawise then pauses the zone for 365 days.",
     "auto_off": "Turn off",
     "cancel": "Cancel",
     "h_pump_entity": "Optional, e.g. the switch of the garden pump."
@@ -154,7 +154,7 @@ const IRR_I18N={
     "h_rain_entity": "Leer = automatisch vom Hydrawise-Controller.",
     "u_min": "min",
     "u_h": "h",
-    "auto_off_q": "Automatik ausschalten?",
+    "auto_off_q": "Automatik ausschalten? Hydrawise pausiert die Zone dann für 365 Tage.",
     "auto_off": "Ausschalten",
     "cancel": "Abbrechen",
     "h_pump_entity": "Optional, z. B. der Schalter der Gartenpumpe."
@@ -179,7 +179,7 @@ const IRR_I18N={
     "stopping": "Deteniendo …",
     "watering": "Regando",
     "paused": "En pausa",
-    "ready": "Listo",
+    "ready": "Lista",
     "remaining": "Tiempo restante",
     "running": "Riego en curso",
     "stop": "Detener",
@@ -230,7 +230,7 @@ const IRR_I18N={
     "h_rain_entity": "Vacío = automático desde el controlador Hydrawise.",
     "u_min": "min",
     "u_h": "h",
-    "auto_off_q": "¿Desactivar el modo automático?",
+    "auto_off_q": "¿Desactivar el modo automático? Hydrawise pausará la zona durante 365 días.",
     "auto_off": "Desactivar",
     "cancel": "Cancelar",
     "h_pump_entity": "Opcional, p. ej. el interruptor de la bomba del jardín."
@@ -255,7 +255,7 @@ const IRR_I18N={
     "stopping": "Arrêt …",
     "watering": "Arrosage",
     "paused": "En pause",
-    "ready": "Prêt",
+    "ready": "Prête",
     "remaining": "Temps restant",
     "running": "Arrosage en cours",
     "stop": "Arrêter",
@@ -306,7 +306,7 @@ const IRR_I18N={
     "h_rain_entity": "Vide = repris automatiquement du contrôleur Hydrawise.",
     "u_min": "min",
     "u_h": "h",
-    "auto_off_q": "Désactiver le mode automatique ?",
+    "auto_off_q": "Désactiver le mode automatique ? Hydrawise suspendra la zone pendant 365 jours.",
     "auto_off": "Désactiver",
     "cancel": "Annuler",
     "h_pump_entity": "Facultatif, par ex. l'interrupteur de la pompe de jardin."
@@ -321,7 +321,7 @@ const IRR_I18N={
     "o_banner": "Banner dietro il titolo",
     "o_background": "Discreta, sullo sfondo della scheda",
     "title": "Irrigazione",
-    "garden_pump": "Pompa del giardino",
+    "garden_pump": "Pompa giardino",
     "pump": "Pompa",
     "today": "Oggi",
     "tomorrow": "Domani",
@@ -382,7 +382,7 @@ const IRR_I18N={
     "h_rain_entity": "Vuoto = automatico dalla centralina Hydrawise.",
     "u_min": "min",
     "u_h": "h",
-    "auto_off_q": "Disattivare la modalità automatica?",
+    "auto_off_q": "Disattivare la modalità automatica? Hydrawise sospenderà la zona per 365 giorni.",
     "auto_off": "Disattiva",
     "cancel": "Annulla",
     "h_pump_entity": "Facoltativo, ad es. l'interruttore della pompa del giardino."
@@ -407,7 +407,7 @@ const IRR_I18N={
     "stopping": "A parar …",
     "watering": "A regar",
     "paused": "Em pausa",
-    "ready": "Pronto",
+    "ready": "Pronta",
     "remaining": "Tempo restante",
     "running": "Rega em curso",
     "stop": "Parar",
@@ -458,7 +458,7 @@ const IRR_I18N={
     "h_rain_entity": "Vazio = automático a partir do controlador Hydrawise.",
     "u_min": "min",
     "u_h": "h",
-    "auto_off_q": "Desligar o modo automático?",
+    "auto_off_q": "Desligar o modo automático? O Hydrawise irá pausar a zona durante 365 dias.",
     "auto_off": "Desligar",
     "cancel": "Cancelar",
     "h_pump_entity": "Opcional, p. ex. o interruptor da bomba do jardim."
@@ -534,7 +534,7 @@ const IRR_I18N={
     "h_rain_entity": "Порожньо = автоматично з контролера Hydrawise.",
     "u_min": "хв",
     "u_h": "год",
-    "auto_off_q": "Вимкнути автоматику?",
+    "auto_off_q": "Вимкнути автоматику? Hydrawise призупинить зону на 365 днів.",
     "auto_off": "Вимкнути",
     "cancel": "Скасувати",
     "h_pump_entity": "Необов'язково, напр., вимикач садового насоса."
@@ -849,7 +849,7 @@ class IrrigationControlCard extends HTMLElement{
     button:disabled{cursor:default;opacity:.45}
     /* Hintergrund, Rand, Radius und Blur kommen vom Theme (z. B. Frosted Glass) */
     ha-card{--s:1;font-size:calc(var(--fs,14px)*var(--s));height:auto!important;overflow:hidden;color:var(--txt);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-    main{padding:calc(16px*var(--s));display:grid;gap:.6em}
+    main{padding:calc(16px*var(--s));display:grid;grid-template-columns:minmax(0,1fr);gap:.6em}
     .tone-primary{--t:var(--pri)}.tone-success{--t:var(--ok)}.tone-warning{--t:var(--warn)}.tone-error{--t:var(--err)}.tone-neutral{--t:var(--mut)}
     .panel{background:var(--fill);border:1px solid var(--line);border-radius:1.1em}
     .chip{--t:var(--pri);flex:none;display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:.65em;background:color-mix(in srgb,var(--t) 18%,transparent);color:var(--t)}
@@ -906,9 +906,9 @@ class IrrigationControlCard extends HTMLElement{
     .ps{flex:none;color:var(--mut);font-size:.95em;white-space:nowrap}
 
     .zones{display:grid;gap:.6em;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr))}
-    .zone{min-width:0;padding:.8em;display:grid;gap:.7em;align-content:start;transition:border-color .3s,background .3s}
+    .zone{min-width:0;padding:.8em;display:grid;grid-template-columns:minmax(0,1fr);gap:.7em;align-content:start;transition:border-color .3s,background .3s}
     .zone.running{border-color:color-mix(in srgb,var(--pri) 55%,transparent);background:color-mix(in srgb,var(--pri) 9%,transparent)}
-    .zone header{display:flex;align-items:center;gap:.6em}.zone header .pill{flex:none}
+    .zone header{min-width:0;display:flex;align-items:center;gap:.6em}.zone header .pill{flex:none}
     h3{margin:0;flex:1;font-size:1.1em;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .drows{display:grid;gap:.1em;font-size:.95em}
     .drow{min-width:0;min-height:2.3em;display:grid;grid-template-columns:fit-content(65%) minmax(0,1fr);align-items:center;gap:.55em;padding:.2em .4em;margin:0 -.4em;border-radius:.6em}

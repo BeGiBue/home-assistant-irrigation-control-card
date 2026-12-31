@@ -7,6 +7,7 @@
 - Fixed: an empty subtitle shows the name of the Hydrawise controller, as described in the editor. Cards with a saved subtitle keep it. / Behoben: Ein leerer Untertitel zeigt den Namen des Hydrawise-Controllers, wie im Editor beschrieben. Karten mit gespeichertem Untertitel behalten ihn.
 - Changed: new cards start without a pump. Existing cards stay as they are. / Geändert: Neue Karten starten ohne Pumpe. Bestehende Karten bleiben unverändert.
 - Fixed: the remaining time is correct even if the sensor is set to seconds or hours. / Behoben: Die Restzeit stimmt auch, wenn der Sensor auf Sekunden oder Stunden eingestellt ist.
+- Fixed: long zone and pump names no longer push buttons out of the card. / Behoben: Lange Zonen- und Pumpennamen schieben keine Tasten mehr aus der Karte.
 - New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
 
 ## 3.1.3 - 2026-11-20

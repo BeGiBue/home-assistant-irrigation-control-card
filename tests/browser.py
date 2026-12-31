@@ -264,6 +264,15 @@ async () => {
     }
   }
 
+  // --- Lange Namen ---
+  for (const width of [300, 350]) {
+    const f = fixture({width, config: {pump_title: 'Gartenpumpe an der Zisterne hinten'}});
+    f.W.devices.zone1.name = 'Rasen hinter dem Gartenhaus links'; f.W.devices = {...f.W.devices}; f.push();
+    await frames();
+    const r = hc(f.card).getBoundingClientRect(), out = qa(f.card, 'main *').filter((e) => e.getBoundingClientRect().right > r.right);
+    check(`${width} px: lange Namen schieben nichts aus der Karte`, out.length === 0 && /Gartenhaus/.test(text(zone(f.card, 'zone1'))));
+  }
+
   // --- Bild ---
   {
     const f = fixture({config: {image_url: 'http://127.0.0.1:9/kaputt.png'}});
