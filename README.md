@@ -21,7 +21,7 @@ Home Assistant card for controlling irrigation with Hunter Hydrawise.
 - Optional pump switch. Statistics for water use, power and energy. Controller status and rain sensor
 - Built for portrait and touch: iPhone, iPad and Raspberry Pi kiosk. Follows your theme
 
-The card uses German when Home Assistant is set to German and English otherwise.
+The card follows the language of Home Assistant: English, French, German, Italian, Portuguese, Spanish and Ukrainian. All other languages show English.
 
 ### Requirements
 
@@ -44,7 +44,7 @@ The card uses German when Home Assistant is set to German and English otherwise.
 | Duration button (e.g. "10 min") | `hydrawise.start_watering` with this duration. Only with a matching Hydrawise target |
 | Start (controller default) | Default run via Hydrawise, the manual switch or the valve. The card does not guarantee a number of minutes |
 | Stop | Turns off `switch.<zone>_manual_watering` |
-| Automatic | Toggles `switch.<zone>_automatic_watering` (off = Hydrawise pauses the zone for 365 days) |
+| Automatic | Toggles `switch.<zone>_automatic_watering` (off = Hydrawise pauses the zone for 365 days). Turning it off needs a confirmation |
 | Pump | Toggles the pump entity |
 | Tiles, rows, status pill | Open the more-info dialog |
 
@@ -69,7 +69,7 @@ Home-Assistant-Karte zur Bewässerungssteuerung mit Hunter Hydrawise.
 - Optionaler Pumpenschalter. Statistiken zu Wasserverbrauch, Leistung und Energie. Controller-Status und Regensensor
 - Optimiert für Hochformat und Touch: iPhone, iPad und Raspberry-Pi-Kiosk. Folgt dem Theme
 
-Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
+Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch. Bei allen anderen Sprachen erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
@@ -92,7 +92,7 @@ Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Son
 | Dauer-Taste (z. B. „10 min“) | `hydrawise.start_watering` mit dieser Dauer. Nur bei passendem Hydrawise-Ziel |
 | Start (Controller-Vorgabe) | Standardlauf über Hydrawise, manuellen Schalter oder Ventil. Die Karte sichert keine Minutenzahl zu |
 | Stopp | schaltet `switch.<zone>_manuelle_bewasserung` aus |
-| Automatik | schaltet `switch.<zone>_automatische_bewasserung` (aus = Hydrawise pausiert die Zone für 365 Tage) |
+| Automatik | schaltet `switch.<zone>_automatische_bewasserung` (aus = Hydrawise pausiert die Zone für 365 Tage). Ausschalten nur nach Rückfrage |
 | Pumpe | schaltet die Pumpen-Entität um |
 | Kacheln, Zeilen, Status-Pill | öffnen den Mehr-Info-Dialog |
 
