@@ -152,6 +152,7 @@ async () => {
     check('Tippen auf Werte öffnet die Entität (auch auf inneren Elementen)', JSON.stringify(f.events) === JSON.stringify(['sensor.rasen_water', 'binary_sensor.beet_running']));
     q(f.card, '.pump ha-icon').click();
     q(f.card, '[data-toggle="switch.rasen_auto"]').click();
+    q(f.card, '[data-auto-off="switch.rasen_auto"]').click();
     await turn();
     check('Pumpe und Automatik schalten die passende Entität', f.calls.length === 2 && f.calls[0].service === 'turn_on' && f.calls[0].data.entity_id === 'switch.gartenpumpe' && f.calls[1].service === 'turn_off' && f.calls[1].data.entity_id === 'switch.rasen_auto');
     const b = q(f.card, '[data-zone="zone2"] [data-start][data-min="10"]');
@@ -168,6 +169,7 @@ async () => {
     const n = f.calls.length;
     for (let i = 0; i < 6; i++) f.set('sensor.rasen_water', String(40 + i), {unit_of_measurement: 'L'});
     q(f.card, '[data-toggle="switch.rasen_auto"]').click();
+    q(f.card, '[data-auto-off="switch.rasen_auto"]').click();
     await turn();
     check('nach mehreren Aktualisierungen löst ein Tipp genau einen Aufruf aus', f.calls.length === n + 1);
   }
@@ -199,6 +201,67 @@ async () => {
     d.querySelector('b').click();
     await turn();
     check('gesperrte Schaltflächen lösen nichts aus (auch nicht über innere Elemente)', pump.disabled && d.disabled && f.calls.length === 0);
+  }
+
+  // --- Automatik ausschalten nur nach Rückfrage ---
+  {
+    const f = fixture(), auto = 'switch.rasen_auto', ask = () => q(f.card, '.ask');
+    const row = q(f.card, `[data-toggle="${auto}"]`), b = row.getBoundingClientRect(), x = b.right - 20, y = b.top + b.height / 2;
+    row.click();
+    check('Automatik aus: erst Rückfrage, noch kein Aufruf', !!ask() && f.calls.length === 0 && f.card.shadowRoot.activeElement?.dataset.cancel === auto);
+    check('Doppeltipp trifft keine Taste der Rückfrage', !f.card.shadowRoot.elementFromPoint(x, y)?.closest('button'));
+    f.set('sensor.rasen_water', '41', {unit_of_measurement: 'L'});
+    check('neue Werte lassen die Rückfrage stehen', !!ask() && qa(f.card, '.ask').length === 1);
+    q(f.card, '[data-cancel]').click();
+    await turn();
+    check('Abbrechen: kein Aufruf, Schalter und Fokus zurück', !ask() && f.calls.length === 0 && f.card.shadowRoot.activeElement?.dataset.toggle === auto);
+    q(f.card, `[data-toggle="${auto}"]`).click();
+    f.set(auto, 'unavailable');
+    check('Rückfrage entfällt, wenn die Zone nicht erreichbar ist', !ask());
+    f.set(auto, 'off');
+    q(f.card, `[data-toggle="${auto}"]`).click();
+    await turn();
+    check('Einschalten geht ohne Rückfrage', !ask() && f.calls.length === 1 && f.calls[0].service === 'turn_on' && f.calls[0].data.entity_id === auto);
+  }
+
+  // --- Regensensor, Einheiten, Vorgaben ---
+  {
+    const f = fixture(), rain = () => q(f.card, '[data-more="binary_sensor.controller_rain"]');
+    check('Regensensor trocken: grün', rain().classList.contains('tone-success'));
+    f.set('binary_sensor.controller_rain', 'unavailable');
+    check('Regensensor ohne Wert: grau, keine Sonne', rain().classList.contains('tone-neutral') && rain().querySelector('ha-icon').getAttribute('icon') === 'mdi:help-circle-outline' && /—/.test(text(rain())));
+    f.set('binary_sensor.rasen_running', 'on');
+    for (const [v, u] of [['720', 's'], ['0.2', 'h'], ['12', 'min'], ['12', undefined]]) {
+      f.set('sensor.rasen_remaining', v, {unit_of_measurement: u});
+      check(`Restzeit ${v} ${u ?? 'ohne Einheit'}: 12 Minuten`, text(zone(f.card, 'zone1').querySelector('.rt b')) === '12');
+    }
+    const Card = customElements.get('irrigation-control-card'), sub = (config) => text(q(fixture({config}).card, '.title p'));
+    check('Neue Karte startet ohne Pumpe', Card.getStubConfig().pump_entity === '' && !q(fixture({config: Card.getStubConfig()}).card, '.pump'));
+    check('Bestehende Karte ohne Eintrag behält die Pumpe', !!q(fixture({config: {pump_entity: undefined}}).card, '.pump') === false && (() => { const c = document.createElement('irrigation-control-card'); c.setConfig({}); return c._config.pump_entity === 'switch.gartenpumpe'; })());
+    check('Leerer Untertitel zeigt den Controller, ein eigener bleibt', sub({}) === 'Hydrawise' && sub({subtitle: 'Hunter Hydrawise'}) === 'Hunter Hydrawise');
+  }
+
+  // --- Sprachen ---
+  {
+    const I = IRR_I18N, keys = Object.keys(I.en).join();
+    check('Alle Sprachen haben dieselben Texte, keiner ist leer', Object.keys(I).sort().join() === 'de,en,es,fr,it,pt,uk' && Object.values(I).every((t) => Object.keys(t).join() === keys && Object.values(t).every((v) => v.trim())));
+    const label = (language) => text(q(fixture({language}).card, '.starts .lbl'));
+    check('Regionale Varianten nutzen die Grundsprache, andere Englisch', label('pt-BR') === I.pt.start_manual && label('es-419') === I.es.start_manual && label('nl') === I.en.start_manual);
+    for (const language of Object.keys(I)) for (const width of [300, 350, 800]) {
+      const f = fixture({language, width, config: {durations: width === 300 ? [] : ['5', '10', '120']}}), bad = [];
+      f.W.entities['sensor.rasen_time'] = {entity_id: 'sensor.rasen_time', translation_key: 'daily_active_water_time', device_id: 'zone1', platform: 'hydrawise'};
+      const look = async () => {
+        await frames();
+        const r = hc(f.card).getBoundingClientRect();
+        bad.push(...qa(f.card, '.lbl, .pill, .pill b, h1, .title p, .drow span:first-child, .drow b, .ask span, .ask button, .stop, .dur, .pt, .ps, .val b').filter((e) => e.clientWidth && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 3) || e.getBoundingClientRect().right > r.right).map((e) => text(e)));
+      };
+      f.set('sensor.rasen_time', '4980', {unit_of_measurement: 's'});
+      await look();
+      q(f.card, '[data-toggle="switch.rasen_auto"]').click(); await look();
+      f.set('switch.rasen_auto', 'off'); f.set('binary_sensor.beet_running', 'on'); f.set('sensor.beet_remaining', '12', {unit_of_measurement: 'min'}); await look();
+      f.set('binary_sensor.rasen_running', 'unavailable'); f.set('switch.rasen_manual', 'unavailable'); f.set('binary_sensor.controller_status', 'off'); f.set('binary_sensor.controller_rain', 'on'); await look();
+      check(`${language}, ${width} px: Texte passen` + (bad.length ? ': ' + [...new Set(bad)].join(' | ') : ''), bad.length === 0);
+    }
   }
 
   // --- Bild ---
@@ -280,7 +343,7 @@ def main():
         page = browser.new_page(viewport={"width": 1200, "height": 1000})
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.set_content(PAGE)
-        page.add_script_tag(content=source, type="module")
+        page.add_script_tag(content=source.replace("const IRR_I18N=", "const IRR_I18N=window.IRR_I18N=", 1), type="module")
         page.wait_for_function("() => customElements.get('irrigation-control-card')")
         results = page.evaluate(TEST_JS)
         results.append({"name": "keine JavaScript-Fehler", "pass": not errors})

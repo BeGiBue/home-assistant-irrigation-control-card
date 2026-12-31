@@ -48,7 +48,7 @@ async () => {
     check(width+': Stopp trotz ausstehender Startbestätigung bedienbar',!!root.querySelector('[data-stop]')&&!root.querySelector('[data-stop]').disabled);
     root.querySelector('[data-stop]').click();await turn();
     check(width+': Stopp trifft die zugeordnete manuelle Entität',calls.some(c=>c.service==='turn_off'&&c.data.entity_id==='switch.zone_manual'));
-    const auto=card.shadowRoot.querySelector('[data-toggle="switch.zone_auto"]');auto.click();await turn();
+    const auto=card.shadowRoot.querySelector('[data-toggle="switch.zone_auto"]');auto.click();card.shadowRoot.querySelector('[data-auto-off="switch.zone_auto"]').click();await turn();
     check(width+': Automatik verwendet HA-Dienst und eindeutiges Ziel',calls.some(c=>c.service==='turn_off'&&c.data.entity_id==='switch.zone_auto'));
     const pump=card.shadowRoot.querySelector('[data-toggle="switch.gartenpumpe"]');pump.click();await turn();
     check(width+': Pumpe verwendet nur konfigurierte Entität',calls.some(c=>c.service==='turn_on'&&c.data.entity_id==='switch.gartenpumpe'));

@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.0 - 2026-12-31
+
+- Changed: turning off automatic mode now asks for confirmation, because Hydrawise then pauses the zone for 365 days. Turning it on still takes one tap. / Geändert: Vor dem Ausschalten der Automatik fragt die Karte jetzt nach, weil Hydrawise die Zone dann für 365 Tage pausiert. Einschalten geht weiter mit einem Tipp.
+- Fixed: a rain sensor without a value is now grey. Previously it looked like dry weather. / Behoben: Ein Regensensor ohne Wert erscheint jetzt grau. Vorher sah er nach trockenem Wetter aus.
+- Fixed: an empty subtitle shows the name of the Hydrawise controller, as described in the editor. Cards with a saved subtitle keep it. / Behoben: Ein leerer Untertitel zeigt den Namen des Hydrawise-Controllers, wie im Editor beschrieben. Karten mit gespeichertem Untertitel behalten ihn.
+- Changed: new cards start without a pump. Existing cards stay as they are. / Geändert: Neue Karten starten ohne Pumpe. Bestehende Karten bleiben unverändert.
+- Fixed: the remaining time is correct even if the sensor is set to seconds or hours. / Behoben: Die Restzeit stimmt auch, wenn der Sensor auf Sekunden oder Stunden eingestellt ist.
+- New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
+
 ## 3.1.3 - 2026-11-20
 
 - Maintenance: test and build tools updated, no functional changes. / Wartung: Test- und Build-Werkzeuge aktualisiert, keine Änderungen an der Funktion.
